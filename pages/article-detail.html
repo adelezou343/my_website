@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 - 个人博客网站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5', // 主色调：深紫蓝色
+            secondary: '#10B981', // 辅助色：绿色
+            accent: '#F59E0B', // 强调色：橙色
+            dark: '#1F2937', // 深色
+            light: '#F3F4F6', // 浅色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="../index.html" class="text-primary text-xl font-bold flex items-center">
+        <i class="fa fa-book mr-2"></i>
+        <span>我的个人博客</span>
+      </a>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="me.html" class="nav-link">我的</a>
+        <a href="books.html" class="nav-link">读书</a>
+        <a href="ai.html" class="nav-link">AI成长</a>
+        <a href="reflection.html" class="nav-link">体悟成长</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="mobile-menu-button" class="md:hidden text-dark text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-2 flex flex-col">
+        <a href="me.html" class="py-3 nav-link">我的</a>
+        <a href="books.html" class="py-3 nav-link">读书</a>
+        <a href="ai.html" class="py-3 nav-link">AI成长</a>
+        <a href="reflection.html" class="py-3 nav-link">体悟成长</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="pt-20 pb-16">
+    <!-- 文章详情 -->
+    <section class="article-detail py-8">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+          <!-- 文章封面 -->
+          <div class="relative h-80 overflow-hidden">
+            <img id="article-cover" src="https://picsum.photos/seed/article/1200/800" alt="文章封面" class="w-full h-full object-cover">
+            <div id="article-category" class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">默认分类</div>
+          </div>
+          
+          <!-- 文章内容 -->
+          <div class="p-8">
+            <h1 id="article-title" class="text-3xl font-bold mb-6">文章标题</h1>
+            
+            <!-- 文章元信息 -->
+            <div class="flex flex-wrap items-center text-sm text-dark/60 mb-8">
+              <span class="mr-6 mb-2"><i class="fa fa-calendar mr-1"></i> <span id="article-date">2024-05-15</span></span>
+              <span class="mr-6 mb-2"><i class="fa fa-eye mr-1"></i> <span id="article-views">1,234</span> 阅读</span>
+              <span class="mb-2"><i class="fa fa-comment mr-1"></i> <span id="article-comments">56</span> 评论</span>
+            </div>
+            
+            <!-- 文章正文 -->
+            <div id="article-content" class="prose prose-lg max-w-none mb-8">
+              <p>加载中...</p>
+            </div>
+            
+            <!-- 返回列表按钮 -->
+            <div class="border-t border-gray-200 pt-6">
+              <button id="back-to-list" class="inline-flex items-center px-4 py-2 bg-gray-100 text-dark hover:bg-gray-200 rounded-lg transition-all-300">
+                <i class="fa fa-arrow-left mr-2"></i>
+                <span>返回列表</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <a href="../index.html" class="text-white text-xl font-bold flex items-center">
+            <i class="fa fa-book mr-2"></i>
+            <span>我的个人博客</span>
+          </a>
+          <p class="text-white/60 mt-2">分享知识，记录成长</p>
+        </div>
+        
+        <div class="flex space-x-4 mb-6 md:mb-0">
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2024 我的个人博客. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 文章数据存储
+    const articlesData = {
+      // 读书页面文章
+      'book-1': {
+        title: '《道德经》帛书版第一章读后感：道是什么，世界观是什么样的。',
+        cover: '/assets/images/daodejing1.jpg',
+        category: '个人成长',
+        categoryColor: 'bg-secondary',
+        date: '2024-05-10',
+        views: '2,345',
+        comments: '24',
+        content: `
+          <p>第一章讲道与世界的关系。它是存在的，参与了我们世界的生成，是世界生成的源头。一开始无名无形，后来发展到有名有形的推动万物的发展。</p>
+          
+          <p>道可道，非常道。名可名，非常名。无名天地之始；有名万物之母。故常无欲，以观其妙；常有欲，以观其徼。此两者，同出而异名，同谓之玄。玄之又玄，众妙之门。</p>
+          
+          <p>我们要以两种状态去感知它，一种是放空自己的无欲的状态，一种是有欲的状态，这样我们才会了解道是怎么运行的，才能在这个世界中建立人世间的法则。</p>
+          
+          <p>道的存在超越了我们日常的认知和语言表达，它是宇宙万物的根源和规律。通过不断地观察和思考，我们可以逐渐接近道的本质，从而更好地理解自己和世界。</p>
+        `,
+        source: 'books.html'
+      },
+      'book-2': {
+        title: '《JavaScript高级程序设计》学习笔记',
+        cover: 'https://picsum.photos/seed/book2/600/400',
+        category: '技术书籍',
+        categoryColor: 'bg-secondary',
+        date: '2024-04-28',
+        views: '3,562',
+        comments: '18',
+        content: `
+          <p>这本书是JavaScript领域的经典之作，从基础到高级，全面覆盖了JavaScript的核心概念和实用技巧。通过阅读，我对闭包、原型链、异步编程等概念有了更深入的理解。</p>
+          
+          <h3>闭包的理解与应用</h3>
+          <p>闭包是JavaScript中的一个重要概念，它指的是函数能够访问其词法作用域外的变量。这使得我们可以创建私有变量和模块化的代码结构。</p>
+          
+          <pre><code>function createCounter() {
+  let count = 0;
+  return function() {
+    return ++count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 输出: 1
+console.log(counter()); // 输出: 2</code></pre>
+          
+          <h3>异步编程模型</h3>
+          <p>JavaScript采用单线程模型，但通过事件循环和回调函数实现了异步操作。现代JavaScript提供了Promise和async/await语法，使异步代码更加清晰易读。</p>
+        `,
+        source: 'books.html'
+      },
+      'book-3': {
+        title: '《被讨厌的勇气》：自我启发的心理学指南',
+        cover: 'https://picsum.photos/seed/book3/600/400',
+        category: '心理学',
+        categoryColor: 'bg-secondary',
+        date: '2024-04-15',
+        views: '4,123',
+        comments: '32',
+        content: `
+          <p>这本书以对话形式阐述了阿德勒心理学的核心思想，教会我们如何获得真正的自由和幸福。"课题分离"、"目的论"等概念让我重新审视了自己的生活方式和思维模式。</p>
+          
+          <h3>课题分离的智慧</h3>
+          <p>阿德勒心理学强调"课题分离"，即区分什么是自己的课题，什么是别人的课题。我们只需要关注自己的课题，不必为别人的课题负责，也不要让别人为我们的课题负责。</p>
+          
+          <p>这种思维方式能够帮助我们减少很多不必要的烦恼和压力，让我们更加专注于自己能够控制和改变的事情。</p>
+          
+          <h3>目的论而非原因论</h3>
+          <p>与弗洛伊德的原因论不同，阿德勒心理学主张目的论。它认为我们的行为不是由过去的经历决定的，而是由我们当前的目的和目标决定的。</p>
+          
+          <p>这意味着我们永远有选择的自由，我们可以通过改变自己的目的和目标，来改变自己的行为和生活。</p>
+        `,
+        source: 'books.html'
+      },
+      
+      // AI页面文章
+      'ai-1': {
+        title: '用AI月入过万的5种副业模式',
+        cover: 'https://picsum.photos/seed/ai1/800/600',
+        category: 'AI副业',
+        categoryColor: 'bg-accent',
+        date: '2024-05-12',
+        views: '12,453',
+        comments: '234',
+        content: `
+          <p>探索如何利用人工智能技术开展副业，实现月入过万的实际案例和具体方法。从内容创作、数据分析到虚拟助手，让AI成为你的赚钱利器。</p>
+          
+          <h3>1. AI内容创作</h3>
+          <p>利用ChatGPT、Midjourney等AI工具，创建高质量的文章、视频脚本、社交媒体内容等，为企业或个人客户提供内容创作服务。</p>
+          
+          <h3>2. AI虚拟助手</h3>
+          <p>训练个性化的AI助手，为客户提供24/7的在线咨询、客服支持、日程安排等服务，大幅降低人工成本。</p>
+          
+          <h3>3. AI数据分析服务</h3>
+          <p>利用AI工具分析企业数据，提供市场趋势预测、客户行为分析、业务优化建议等专业报告。</p>
+          
+          <h3>4. AI课程和培训</h3>
+          <p>将自己的AI知识和经验整理成课程，通过线上平台进行销售，帮助更多人掌握AI技能。</p>
+          
+          <h3>5. AI应用开发</h3>
+          <p>开发基于AI的实用工具和应用，通过订阅、广告或一次性销售获得收益。</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-2': {
+        title: 'AI内容创作副业指南：如何打造自动化内容生产流程',
+        cover: 'https://picsum.photos/seed/ai2/600/400',
+        category: 'AI副业',
+        categoryColor: 'bg-accent',
+        date: '2024-05-08',
+        views: '8,765',
+        comments: '98',
+        content: `
+          <p>利用ChatGPT、Midjourney等AI工具，构建高效的内容创作流水线，实现半自动化内容生产，提高创作效率和收益。</p>
+          
+          <h3>自动化内容生产流程设计</h3>
+          <p>1. <strong>需求分析</strong>：明确内容主题、风格、目标受众和发布平台
+          2. <strong>内容规划</strong>：使用AI工具生成内容大纲和关键点
+          3. <strong>初稿生成</strong>：利用ChatGPT等工具根据大纲生成初稿
+          4. <strong>人工编辑</strong>：对AI生成的内容进行润色和优化
+          5. <strong>视觉设计</strong>：使用Midjourney等工具生成配图
+          6. <strong>排版发布</strong>：将内容和图片组合排版并发布到目标平台</p>
+          
+          <h3>工具推荐</h3>
+          <p>- 文本生成：ChatGPT、Claude、Bard
+          - 图片生成：Midjourney、DALL-E 3、Stable Diffusion
+          - 视频生成：Runway ML、Pictory
+          - 内容管理：Notion、Airtable</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-3': {
+        title: '10个ChatGPT高级提示词技巧，让AI输出更精准',
+        cover: 'https://picsum.photos/seed/ai3/600/400',
+        category: 'AI技巧',
+        categoryColor: 'bg-accent',
+        date: '2024-05-05',
+        views: '10,342',
+        comments: '156',
+        content: `
+          <p>掌握提示词工程的核心技巧，从角色设定、上下文提供到结构化提问，全面提升与AI对话的质量和效率。</p>
+          
+          <h3>1. 角色设定法</h3>
+          <p>为AI设定具体的角色和背景，让它以特定的专业身份回答问题。</p>
+          <pre><code>"请扮演一位有10年经验的前端开发工程师，详细解释React Hooks的工作原理。"</code></pre>
+          
+          <h3>2. 详细上下文法</h3>
+          <p>提供足够的背景信息和上下文，帮助AI更好地理解问题。</p>
+          
+          <h3>3. 结构化输出法</h3>
+          <p>要求AI按照特定的格式输出内容，提高信息的清晰度和可读性。</p>
+          <pre><code>"请以Markdown格式输出这份报告，包括标题、副标题、列表和代码块。"</code></pre>
+          
+          <h3>4. 逐步思考法</h3>
+          <p>要求AI展示思考过程，而不仅仅是最终答案。</p>
+          <pre><code>"请解决这个数学问题，并详细展示每一步的思考过程。"</code></pre>
+          
+          <p>更多技巧包括：对比分析、示例引导、限制条件、反向提问、链式追问和反馈优化等。</p>
+        `,
+        source: 'ai.html'
+      },
+      
+      // 缺失的书籍数据
+      'book-4': {
+        title: '《小王子》：关于爱与责任的寓言',
+        cover: 'https://picsum.photos/seed/book4/600/400',
+        category: '文学',
+        categoryColor: 'bg-primary',
+        date: '2024-04-10',
+        views: '6,782',
+        comments: '89',
+        content: `
+          <p>这本书是一本写给大人的童话，通过小王子的星际旅行经历，探讨了友情、爱情、责任等人生哲理。简单的故事背后蕴含着深刻的人生智慧。</p>
+          
+          <h3>爱的真谛</h3>
+          <p>小王子与玫瑰的故事告诉我们，爱不是占有，而是付出和责任。"正因为你为你的玫瑰花费了时间，这才使你的玫瑰变得如此重要。"</p>
+          
+          <h3>成人的世界</h3>
+          <p>小王子访问的各个星球上的居民，代表了成人世界中的各种荒谬和虚荣。作者通过这些形象，批评了成人世界的功利主义和缺乏想象力。</p>
+        `,
+        source: 'books.html'
+      },
+      'book-5': {
+        title: '《人类简史》：从智人到智神',
+        cover: 'https://picsum.photos/seed/book5/600/400',
+        category: '历史',
+        categoryColor: 'bg-primary',
+        date: '2024-04-05',
+        views: '11,345',
+        comments: '143',
+        content: `
+          <p>尤瓦尔·赫拉利的这部著作从宏观角度讲述了人类从石器时代到21世纪的演化历程，探讨了智人如何成为地球的主宰。</p>
+          
+          <h3>认知革命</h3>
+          <p>大约7万年前，智人发生了认知革命，开始能够相信虚构的事物，这使我们能够大规模合作，从而在竞争中胜出。</p>
+          
+          <h3>农业革命的利弊</h3>
+          <p>农业革命看似是人类的进步，但实际上可能是史上最大的骗局。它虽然养活了更多的人，却也让人类陷入了更辛苦、更不自由的生活。</p>
+          
+          <h3>科技革命的未来</h3>
+          <p>现代科技的发展，尤其是人工智能和生物技术，正在改变人类的本质。我们可能正在走向一个"智神"时代。</p>
+        `,
+        source: 'books.html'
+      },
+      'book-6': {
+        title: '《思考，快与慢》：人类决策中的理性与直觉',
+        cover: 'https://picsum.photos/seed/book6/600/400',
+        category: '心理学',
+        categoryColor: 'bg-secondary',
+        date: '2024-03-28',
+        views: '8,923',
+        comments: '112',
+        content: `
+          <p>丹尼尔·卡尼曼的这部著作揭示了人类思维中的两个系统：系统1（快速、直觉、情绪化）和系统2（慢速、理性、逻辑化）。</p>
+          
+          <h3>认知偏差</h3>
+          <p>书中详细介绍了各种认知偏差，如锚定效应、可得性启发式、损失厌恶等，这些偏差如何影响我们的判断和决策。</p>
+          
+          <h3>如何做出更好的决策</h3>
+          <p>了解我们思维中的局限性，可以帮助我们在重要决策时更加谨慎，避免直觉带来的错误。</p>
+          
+          <p>"思考是件苦差事，人们都倾向于避免思考。"意识到这一点，我们才能更好地锻炼自己的理性思维能力。</p>
+        `,
+        source: 'books.html'
+      },
+      
+      // 缺失的AI文章数据
+      'ai-4': {
+        title: 'AI智能体：未来个人生产力的革命',
+        cover: 'https://picsum.photos/seed/ai4/600/400',
+        category: 'AI智能体',
+        categoryColor: 'bg-accent',
+        date: '2024-04-25',
+        views: '9,654',
+        comments: '203',
+        content: `
+          <p>探索AI智能体如何彻底改变我们的工作方式，从简单的任务自动化到复杂的决策支持，AI智能体正在成为个人生产力的倍增器。</p>
+          
+          <h3>AI智能体的能力边界</h3>
+          <p>现代AI智能体已经能够执行多种任务，包括：信息收集与整理、数据分析、内容生成、日程安排、客户服务等。</p>
+          
+          <h3>如何构建个人AI工作流</h3>
+          <p>1. 识别重复性工作
+          2. 选择合适的AI工具
+          3. 设计自动化流程
+          4. 持续优化与调整</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-5': {
+        title: 'AI编程卡片1：如何用AI辅助编程开发',
+        cover: 'https://picsum.photos/seed/ai5/600/400',
+        category: 'AI编程',
+        categoryColor: 'bg-accent',
+        date: '2024-04-20',
+        views: '7,890',
+        comments: '154',
+        content: `
+          <p>探索如何利用AI工具提升编程效率，从代码生成、代码解释到bug修复，AI正在成为程序员的得力助手。</p>
+          
+          <h3>AI编程工具推荐</h3>
+          <p>- GitHub Copilot：实时代码补全和建议
+          - ChatGPT：代码解释和概念澄清
+          - CodeWhisperer：智能代码生成
+          - TabNine：AI驱动的代码补全</p>
+          
+          <h3>最佳实践</h3>
+          <p>1. 提供清晰的上下文和需求
+          2. 验证AI生成的代码
+          3. 理解代码逻辑而非盲目复制
+          4. 结合AI和自己的专业知识</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-6': {
+        title: 'AI副业卡片2：AI绘画变现全指南',
+        cover: 'https://picsum.photos/seed/ai6/600/400',
+        category: 'AI副业',
+        categoryColor: 'bg-accent',
+        date: '2024-04-18',
+        views: '8,345',
+        comments: '187',
+        content: `
+          <p>从AI绘画工具选择到作品变现渠道，全方位解析如何通过AI绘画技术开展副业并获得收入。</p>
+          
+          <h3>主流AI绘画工具对比</h3>
+          <p>- Midjourney：画质高，风格多样
+          - Stable Diffusion：开源自由，可本地化部署
+          - DALL-E 3：与ChatGPT集成，文本理解能力强
+          - Adobe Firefly：与Adobe生态系统集成</p>
+          
+          <h3>变现渠道</h3>
+          <p>1. 在线图库销售
+          2. 为客户定制AI插画
+          3. 印刷品销售
+          4. NFT创作与销售
+          5. 教学与培训</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-7': {
+        title: 'AI副业卡片3：AI视频制作赚钱方法',
+        cover: 'https://picsum.photos/seed/ai7/600/400',
+        category: 'AI副业',
+        categoryColor: 'bg-accent',
+        date: '2024-04-15',
+        views: '7,654',
+        comments: '132',
+        content: `
+          <p>利用AI视频工具快速制作高质量视频内容，探索多种变现途径，从内容创作到商业服务。</p>
+          
+          <h3>AI视频制作工具</h3>
+          <p>- Runway ML：AI视频编辑和生成
+          - Pictory：文本转视频
+          - Synthesia：AI数字人视频
+          - Descript：AI音频和视频编辑</p>
+          
+          <h3>视频变现策略</h3>
+          <p>1. YouTube广告收益
+          2. 短视频平台流量分成
+          3. 为企业制作宣传视频
+          4. 教育课程视频制作
+          5. 视频模板销售</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-8': {
+        title: 'AI副业卡片4：AI咨询服务创业指南',
+        cover: 'https://picsum.photos/seed/ai8/600/400',
+        category: 'AI副业',
+        categoryColor: 'bg-accent',
+        date: '2024-04-12',
+        views: '6,432',
+        comments: '98',
+        content: `
+          <p>如何利用自己的AI知识和经验，为企业和个人提供AI咨询服务，帮助他们更好地应用AI技术。</p>
+          
+          <h3>AI咨询服务内容</h3>
+          <p>1. AI技术选型建议
+          2. AI应用场景规划
+          3. 数据准备与处理方案
+          4. AI系统实施指导
+          5. 员工AI技能培训</p>
+          
+          <h3>如何获取客户</h3>
+          <p>1. 建立专业形象和个人品牌
+          2. 利用社交媒体展示专业知识
+          3. 参加行业活动和论坛
+          4. 提供免费咨询吸引潜在客户
+          5. 与相关企业建立合作关系</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-9': {
+        title: 'AI智能体卡片2：构建个性化AI助手',
+        cover: 'https://picsum.photos/seed/ai9/600/400',
+        category: 'AI智能体',
+        categoryColor: 'bg-accent',
+        date: '2024-04-10',
+        views: '5,890',
+        comments: '87',
+        content: `
+          <p>详细介绍如何构建和训练个性化AI助手，使其能够更好地理解你的需求和工作习惯，成为你的专属AI助理。</p>
+          
+          <h3>个性化AI助手的构建步骤</h3>
+          <p>1. 定义助手的角色和能力范围
+          2. 选择合适的AI平台和模型
+          3. 提供个性化训练数据
+          4. 设置工作流程和自动化规则
+          5. 持续优化和调整</p>
+          
+          <h3>实用技巧</h3>
+          <p>1. 为助手提供详细的个人和工作信息
+          2. 建立固定的沟通格式和指令系统
+          3. 定期反馈和纠正助手的错误
+          4. 结合多种AI工具实现复杂功能</p>
+        `,
+        source: 'ai.html'
+      },
+      'ai-10': {
+        title: 'AI智能体卡片3：AI智能体开发入门教程',
+        cover: 'https://picsum.photos/seed/ai10/600/400',
+        category: 'AI智能体',
+        categoryColor: 'bg-accent',
+        date: '2024-04-08',
+        views: '6,234',
+        comments: '105',
+        content: `
+          <p>从零开始学习AI智能体开发，了解智能体的基本架构、开发工具和编程语言，开启AI智能体开发之旅。</p>
+          
+          <h3>AI智能体开发基础</h3>
+          <p>1. 智能体的概念和基本架构
+          2. 常用开发语言：Python、JavaScript
+          3. 开发框架：LangChain、AutoGPT
+          4. 集成外部API和工具</p>
+          
+          <h3>入门项目推荐</h3>
+          <p>1. 简单的对话机器人
+          2. 信息收集助手
+          3. 个人日程管理智能体
+          4. 文档分析和摘要工具</p>
+          
+          <h3>学习资源</h3>
+          <p>1. 官方文档和教程
+          2. 开源项目和示例代码
+          3. 在线课程和社区
+          4. 实践项目和竞赛</p>
+        `,
+        source: 'ai.html'
+      }
+    };
+
+    // 获取URL参数
+    function getUrlParams() {
+      const params = {};
+      const queryString = window.location.search.substring(1);
+      const pairs = queryString.split('&');
+      for (let i = 0; i < pairs.length; i++) {
+        const pair = pairs[i].split('=');
+        params[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+      }
+      return params;
+    }
+
+    // 加载文章内容
+    function loadArticle() {
+      const params = getUrlParams();
+      const articleId = params.id || 'book-1'; // 默认显示第一篇文章
+      const article = articlesData[articleId];
+      
+      if (article) {
+        document.getElementById('article-title').textContent = article.title;
+        document.getElementById('article-cover').src = article.cover;
+        document.getElementById('article-cover').alt = article.title;
+        document.getElementById('article-category').textContent = article.category;
+        document.getElementById('article-category').className = `absolute top-4 left-4 ${article.categoryColor} text-white text-xs font-bold px-3 py-1 rounded-full`;
+        document.getElementById('article-date').textContent = article.date;
+        document.getElementById('article-views').textContent = article.views;
+        document.getElementById('article-comments').textContent = article.comments;
+        document.getElementById('article-content').innerHTML = article.content;
+        
+        // 设置返回按钮链接
+        document.getElementById('back-to-list').onclick = function() {
+          window.location.href = article.source;
+        };
+      } else {
+        // 如果文章不存在，显示错误信息
+        document.getElementById('article-title').textContent = '文章不存在';
+        document.getElementById('article-content').innerHTML = '<p>抱歉，您请求的文章不存在或已被删除。</p>';
+        document.getElementById('back-to-list').onclick = function() {
+          window.history.back();
+        };
+      }
+    }
+
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', loadArticle);
+  </script>
+</body>
+</html>

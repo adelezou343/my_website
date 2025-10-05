@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI成长 - 个人博客网站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5', // 主色调：深紫蓝色
+            secondary: '#10B981', // 辅助色：绿色
+            accent: '#F59E0B', // 强调色：橙色
+            dark: '#1F2937', // 深色
+            light: '#F3F4F6', // 浅色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="../index.html" class="text-primary text-xl font-bold flex items-center">
+        <i class="fa fa-book mr-2"></i>
+        <span>我的个人博客</span>
+      </a>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="me.html" class="nav-link">我的</a>
+        <a href="books.html" class="nav-link">读书</a>
+        <a href="ai.html" class="nav-link">AI成长</a>
+        <a href="reflection.html" class="nav-link">体悟成长</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="mobile-menu-button" class="md:hidden text-dark text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-2 flex flex-col">
+        <a href="me.html" class="py-3 nav-link">我的</a>
+        <a href="books.html" class="py-3 nav-link">读书</a>
+        <a href="ai.html" class="py-3 nav-link">AI成长</a>
+        <a href="reflection.html" class="py-3 nav-link">体悟成长</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="pt-20 pb-16">
+    <!-- 页面标题 -->
+    <section class="page-header bg-gradient-to-r from-primary/10 to-accent/10 py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">AI成长</h1>
+        <p class="text-lg text-dark/80 max-w-2xl mx-auto">
+          探索人工智能的前沿技术和应用，分享AI副业、AI技巧、AI智能体和AI编程的学习经验和实践心得。
+        </p>
+      </div>
+    </section>
+
+    <!-- 子分类导航 -->
+    <section class="ai-categories py-8 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex overflow-x-auto space-x-4 pb-2 hide-scrollbar">
+          <button class="category-btn px-6 py-3 rounded-lg bg-primary text-white font-medium whitespace-nowrap">全部</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI副业</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI技巧</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI智能体</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI编程</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI伦理</button>
+          <button class="category-btn px-6 py-3 rounded-lg bg-gray-200 text-dark font-medium whitespace-nowrap hover:bg-gray-300 transition-all-300">AI新闻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI内容列表 -->
+    <section class="ai-content py-12">
+      <div class="container mx-auto px-4">
+        <!-- 最新推荐 -->
+        <div class="mb-12">
+          <h2 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-star text-accent mr-2"></i>
+            最新推荐
+          </h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 推荐文章 -->
+            <article class="featured-article bg-white rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row card-hover">
+              <div class="relative h-64 md:h-auto md:w-1/2 overflow-hidden">
+                <img src="https://picsum.photos/seed/ai1/800/600" alt="用AI月入过万的5种副业模式" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI副业</span>
+              </div>
+              <div class="p-6 md:w-1/2 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-bold mb-3">用AI月入过万的5种副业模式</h3>
+                  <p class="text-dark/70 mb-4">探索如何利用人工智能技术开展副业，实现月入过万的实际案例和具体方法。从内容创作、数据分析到虚拟助手，让AI成为你的赚钱利器。</p>
+                  <div class="flex items-center text-sm text-dark/60">
+                    <span class="mr-4"><i class="fa fa-calendar mr-1"></i> 2024-05-12</span>
+                    <span class="mr-4"><i class="fa fa-eye mr-1"></i> 12,453 阅读</span>
+                    <span><i class="fa fa-comment mr-1"></i> 234 评论</span>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <a href="article-detail.html?id=ai-1" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                      立即查看
+                    </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 内容卡片列表 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ai-articles-container">
+          <!-- AI副业卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai2/600/400" alt="AI内容创作副业指南" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI副业</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-2" class="hover:text-primary transition-colors">AI内容创作副业指南：如何打造自动化内容生产流程</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">利用ChatGPT、Midjourney等AI工具，构建高效的内容创作流水线，实现半自动化内容生产，提高创作效率和收益。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-05-08</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 8,765 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI技巧卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai3/600/400" alt="提示词工程技巧" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI技巧</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-3" class="hover:text-primary transition-colors">10个ChatGPT高级提示词技巧，让AI输出更精准</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">掌握提示词工程的核心技巧，从角色设定、上下文提供到结构化提问，全面提升与AI对话的质量和效率。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-05-05</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 10,342 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI智能体卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai4/600/400" alt="AI智能体开发" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI智能体</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-4" class="hover:text-primary transition-colors">从零开始构建个人AI智能体助手的完整指南</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">不需要编程经验，一步步教你如何创建个性化的AI智能体，用于工作、学习和生活的方方面面。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-05-01</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 9,567 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI编程卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai5/600/400" alt="AI编程助手" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI编程</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-5" class="hover:text-primary transition-colors">使用GitHub Copilot提升编程效率10倍的秘诀</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">详解如何与AI编程助手高效协作，从代码补全、错误检查到重构建议，让AI成为你的编程伙伴。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-25</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 7,890 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI副业卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai6/600/400" alt="AI数字营销" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI副业</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-6" class="hover:text-primary transition-colors">AI数字营销：如何利用人工智能提升营销效果</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">探索AI在市场分析、客户画像、内容个性化和广告优化方面的应用，让营销更精准、更高效。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-20</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 6,543 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI技巧卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai7/600/400" alt="AI视频创作" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI技巧</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-7" class="hover:text-primary transition-colors">5分钟生成高质量视频：AI视频创作工具全解析</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">从文字到视频，介绍几款强大的AI视频生成工具，包括脚本生成、画面合成、配音和剪辑的完整流程。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-15</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 8,901 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI智能体卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai8/600/400" alt="AI客服" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI智能体</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-8" class="hover:text-primary transition-colors">如何用AI智能体打造24小时无人客服系统</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">详细讲解如何构建和部署AI客服系统，包括知识库训练、多渠道接入和性能监控的完整方案。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-10</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 7,654 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI编程卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai9/600/400" alt="LangChain开发" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI编程</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-9" class="hover:text-primary transition-colors">LangChain入门教程：构建自定义大语言模型应用</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">从零开始学习LangChain框架，掌握如何连接LLM、向量数据库和外部工具，构建复杂的AI应用。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-05</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 6,789 阅读</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI伦理卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai10/600/400" alt="AI伦理" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI伦理</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2"><a href="article-detail.html?id=ai-10" class="hover:text-primary transition-colors">AI伦理指南：如何负责任地使用人工智能技术</a></h3>
+              <p class="text-dark/70 mb-3 line-clamp-3">探讨AI应用中的隐私保护、偏见消除、透明度和责任归属等伦理问题，以及如何在实际项目中实践AI伦理。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-01</span>
+                <span class="text-dark/60"><i class="fa fa-eye mr-1"></i> 5,432 阅读</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <a href="../index.html" class="text-white text-xl font-bold flex items-center">
+            <i class="fa fa-book mr-2"></i>
+            <span>我的个人博客</span>
+          </a>
+          <p class="text-white/60 mt-2">分享知识，记录成长</p>
+        </div>
+        
+        <div class="flex space-x-4 mb-6 md:mb-0">
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2024 我的个人博客. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module">
+    // 分类筛选功能
+    document.addEventListener('DOMContentLoaded', () => {
+      const categoryButtons = document.querySelectorAll('.category-btn');
+      
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // 移除所有按钮的选中状态
+          categoryButtons.forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-gray-200', 'text-dark');
+          });
+          
+          // 添加当前按钮的选中状态
+          button.classList.remove('bg-gray-200', 'text-dark');
+          button.classList.add('bg-primary', 'text-white');
+          
+          // 这里可以添加实际的筛选逻辑
+          // 在实际应用中，会根据选中的分类筛选文章列表
+          console.log('筛选分类:', button.textContent);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

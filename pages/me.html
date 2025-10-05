@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 - 个人博客网站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5', // 主色调：深紫蓝色
+            secondary: '#10B981', // 辅助色：绿色
+            accent: '#F59E0B', // 强调色：橙色
+            dark: '#1F2937', // 深色
+            light: '#F3F4F6', // 浅色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="../index.html" class="text-primary text-xl font-bold flex items-center">
+        <i class="fa fa-book mr-2"></i>
+        <span>我的个人博客</span>
+      </a>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="me.html" class="nav-link">我的</a>
+        <a href="books.html" class="nav-link">读书</a>
+        <a href="ai.html" class="nav-link">AI成长</a>
+        <a href="reflection.html" class="nav-link">体悟成长</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="mobile-menu-button" class="md:hidden text-dark text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-2 flex flex-col">
+        <a href="me.html" class="py-3 nav-link">我的</a>
+        <a href="books.html" class="py-3 nav-link">读书</a>
+        <a href="ai.html" class="py-3 nav-link">AI成长</a>
+        <a href="reflection.html" class="py-3 nav-link">体悟成长</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="pt-20 pb-16">
+    <!-- 个人信息头部 -->
+    <section class="profile-header bg-gradient-to-r from-primary/10 to-secondary/10 py-16">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center">
+          <!-- 头像 -->
+          <div class="profile-avatar mb-6 md:mb-0 md:mr-8">
+            <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-white shadow-lg">
+              <img src="/assets/images/my head.jpeg" alt="个人头像" class="w-full h-full object-cover">
+            </div>
+          </div>
+          
+          <!-- 个人基本信息 -->
+          <div class="text-center md:text-left">
+            <h1 class="text-3xl md:text-4xl font-bold text-primary mb-3">千秋雪</h1>
+            <p class="text-xl text-dark/80 mb-4">热爱技术与阅读的探索者</p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-3 mb-6">
+              <a href="#" class="social-link bg-white text-primary p-2 rounded-full shadow-sm hover:shadow-md transition-all-300">
+                <i class="fa fa-github text-xl"></i>
+              </a>
+              <a href="#" class="social-link bg-white text-primary p-2 rounded-full shadow-sm hover:shadow-md transition-all-300">
+                <i class="fa fa-weibo text-xl"></i>
+              </a>
+              <a href="#" class="social-link bg-white text-primary p-2 rounded-full shadow-sm hover:shadow-md transition-all-300">
+                <i class="fa fa-wechat text-xl"></i>
+              </a>
+              <a href="#" class="social-link bg-white text-primary p-2 rounded-full shadow-sm hover:shadow-md transition-all-300">
+                <i class="fa fa-envelope text-xl"></i>
+              </a>
+            </div>
+            <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
+              <span class="flex items-center"><i class="fa fa-map-marker mr-2 text-primary"></i> 上海</span>
+              <span class="flex items-center"><i class="fa fa-briefcase mr-2 text-primary"></i> 前端开发工程师</span>
+              <span class="flex items-center"><i class="fa fa-graduation-cap mr-2 text-primary"></i> 计算机科学硕士</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 个人介绍内容 -->
+    <section class="profile-content py-16">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- 左侧：关于我 -->
+          <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl shadow p-8 mb-8">
+              <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-user-circle text-primary mr-3"></i>
+                关于我
+              </h2>
+              <div class="prose prose-lg max-w-none">
+                <p class="mb-4">你好！我是千秋雪，一名热爱技术与阅读的前端开发工程师。我热衷于探索Web技术的前沿发展，同时也喜欢在阅读中寻找灵感和知识，同时不断提高自己的认知水平，成为更好的自己。</p>
+                <p class="mb-4">我是AI小白一枚，我的技术栈现在还是空白，希望陆陆续续学习一些前端技术和后端\运维知识。我相信技术的价值在于解决实际问题，因此我不断学习和实践，努力提升自己的技术能力。</p>
+                <p class="mb-4">除了技术，我还有很多其他的兴趣爱好。我喜欢阅读各类书籍，从技术书籍到文学作品，从心理学到哲学，广泛的阅读让我受益匪浅。我也喜欢旅行，在旅途中感受不同的文化和风景，拓宽自己的视野。</p>
+                <p>这个博客是我分享知识、记录成长的地方。在这里，你可以看到我的读书笔记、AI学习历程、个人成长体悟等内容。希望我的分享能够对你有所帮助，也欢迎你与我交流和探讨。</p>
+              </div>
+            </div>
+
+            <!-- 我的技能 -->
+            <div class="bg-white rounded-xl shadow p-8 mb-8">
+              <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-code text-primary mr-3"></i>
+                我的技能
+              </h2>
+              <div class="space-y-6">
+                <!-- HTML/CSS -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">HTML/CSS</span>
+                    <span>95%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 95%"></div>
+                  </div>
+                </div>
+                <!-- JavaScript -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">JavaScript</span>
+                    <span>90%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+                <!-- React -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">React</span>
+                    <span>85%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                  </div>
+                </div>
+                <!-- Vue -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">Vue</span>
+                    <span>80%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                  </div>
+                </div>
+                <!-- Node.js -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">Node.js</span>
+                    <span>75%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+                <!-- AI技术 -->
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="font-medium">AI技术应用</span>
+                    <span>70%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：联系信息和兴趣爱好 -->
+          <div>
+            <!-- 联系信息 -->
+            <div class="bg-white rounded-xl shadow p-8 mb-8">
+              <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-address-card text-primary mr-3"></i>
+                联系信息
+              </h2>
+              <ul class="space-y-4">
+                <li class="flex items-center">
+                  <i class="fa fa-envelope text-primary w-8"></i>
+                  <span>example@email.com</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-phone text-primary w-8"></i>
+                  <span>+86 138 **** 8888</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-map-marker text-primary w-8"></i>
+                  <span>上海市浦东新区</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-globe text-primary w-8"></i>
+                  <a href="#" class="text-primary hover:underline">www.example.com</a>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-weibo text-primary w-8"></i>
+                  <a href="#" class="text-primary hover:underline">@张小明</a>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-github text-primary w-8"></i>
+                  <a href="#" class="text-primary hover:underline">github.com/xiaoming</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 兴趣爱好 -->
+            <div class="bg-white rounded-xl shadow p-8 mb-8">
+              <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-heart text-primary mr-3"></i>
+                兴趣爱好
+              </h2>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag bg-primary/10 text-primary">阅读</span>
+                <span class="tag bg-secondary/10 text-secondary">编程</span>
+                <span class="tag bg-accent/10 text-accent">人工智能</span>
+                <span class="tag bg-dark/10 text-dark">旅行</span>
+                <span class="tag bg-secondary/10 text-secondary">爬山</span>
+                <span class="tag bg-accent/10 text-accent">养生</span>
+               
+              </div>
+            </div>
+
+            <!-- 我的成就 -->
+            <div class="bg-white rounded-xl shadow p-8">
+              <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-trophy text-primary mr-3"></i>
+                我的成就
+              </h2>
+              <ul class="space-y-4">
+                <li class="p-4 border-l-4 border-primary bg-primary/5 rounded">
+                  <span class="font-medium block">前端开发技术认证</span>
+                  <span class="text-sm text-dark/70">2032年获得</span>
+                </li>
+                <li class="p-4 border-l-4 border-secondary bg-secondary/5 rounded">
+                  <span class="font-medium block">技术博客优秀作者</span>
+                  <span class="text-sm text-dark/70">2033年获得</span>
+                </li>
+                <li class="p-4 border-l-4 border-accent bg-accent/5 rounded">
+                  <span class="font-medium block">开源项目贡献者</span>
+                  <span class="text-sm text-dark/70">2031年</span>
+                </li>
+                <li class="p-4 border-l-4 border-dark bg-dark/5 rounded">
+                  <span class="font-medium block">技术分享讲师</span>
+                  <span class="text-sm text-dark/70">2032年</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <a href="../index.html" class="text-white text-xl font-bold flex items-center">
+            <i class="fa fa-book mr-2"></i>
+            <span>我的个人博客</span>
+          </a>
+          <p class="text-white/60 mt-2">分享知识，记录成长</p>
+        </div>
+        
+        <div class="flex space-x-4 mb-6 md:mb-0">
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2025 我的个人博客. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

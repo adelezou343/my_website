@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人博客网站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5', // 主色调：深紫蓝色
+            secondary: '#10B981', // 辅助色：绿色
+            accent: '#F59E0B', // 强调色：橙色
+            dark: '#1F2937', // 深色
+            light: '#F3F4F6', // 浅色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="text-primary text-xl font-bold flex items-center">
+        <i class="fa fa-book mr-2"></i>
+        <span>我的个人博客</span>
+      </a>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="pages/me.html" class="nav-link">我的</a>
+        <a href="pages/books.html" class="nav-link">读书</a>
+        <a href="pages/ai.html" class="nav-link">AI成长</a>
+        <a href="pages/reflection.html" class="nav-link">体悟成长</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="mobile-menu-button" class="md:hidden text-dark text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-2 flex flex-col">
+        <a href="pages/me.html" class="py-3 nav-link">我的</a>
+        <a href="pages/books.html" class="py-3 nav-link">读书</a>
+        <a href="pages/ai.html" class="py-3 nav-link">AI成长</a>
+        <a href="pages/reflection.html" class="py-3 nav-link">体悟成长</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="pt-20 pb-16">
+    <!-- 英雄区 -->
+    <section class="hero bg-gradient-to-r from-primary/10 to-secondary/10 py-20">
+      <div class="container mx-auto px-4 flex flex-col items-center text-center">
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-primary mb-6 text-shadow">欢迎来到我的个人博客</h1>
+        <p class="text-lg md:text-xl text-dark/80 max-w-2xl mb-10">
+          这里记录了我的读书心得、AI学习历程、个人成长体悟，希望能与你分享我的思考和收获。
+        </p>
+        <a href="pages/me.html" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transition-all-300 hover:shadow-xl">
+          进入我的网站
+        </a>
+      </div>
+    </section>
+
+    <!-- 功能模块预览 -->
+    <section class="modules py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">网站模块</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 我的模块 -->
+          <div class="module-card bg-white rounded-xl shadow p-6 card-hover">
+            <div class="icon-container bg-primary/10 w-14 h-14 rounded-full flex items-center justify-center mb-4">
+              <i class="fa fa-user text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">我的</h3>
+            <p class="text-dark/70 mb-4">个人信息介绍，包括头像、昵称、联系方式等。</p>
+            <a href="pages/me.html" class="text-primary flex items-center">
+              查看详情 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+
+          <!-- 读书模块 -->
+          <div class="module-card bg-white rounded-xl shadow p-6 card-hover">
+            <div class="icon-container bg-secondary/10 w-14 h-14 rounded-full flex items-center justify-center mb-4">
+              <i class="fa fa-book text-secondary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">读书</h3>
+            <p class="text-dark/70 mb-4">读书笔记分享，包含图文并茂的阅读心得。</p>
+            <a href="pages/books.html" class="text-secondary flex items-center">
+              查看详情 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+
+          <!-- AI成长模块 -->
+          <div class="module-card bg-white rounded-xl shadow p-6 card-hover">
+            <div class="icon-container bg-accent/10 w-14 h-14 rounded-full flex items-center justify-center mb-4">
+              <i class="fa fa-robot text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">AI成长</h3>
+            <p class="text-dark/70 mb-4">AI副业、AI技巧、智能体开发、AI编程等内容。</p>
+            <a href="pages/ai.html" class="text-accent flex items-center">
+              查看详情 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+
+          <!-- 体悟成长模块 -->
+          <div class="module-card bg-white rounded-xl shadow p-6 card-hover">
+            <div class="icon-container bg-dark/10 w-14 h-14 rounded-full flex items-center justify-center mb-4">
+              <i class="fa fa-leaf text-dark text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">体悟成长</h3>
+            <p class="text-dark/70 mb-4">个人感悟和成长历程的日记式记录。</p>
+            <a href="pages/reflection.html" class="text-dark flex items-center">
+              查看详情 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最新内容预览 -->
+    <section class="latest-content py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">最新内容</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 最新内容卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/ai1/600/400" alt="AI编程" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">AI成长</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 line-clamp-2">使用AI辅助编程的5个实用技巧</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">探索如何利用人工智能提高编程效率，从代码补全到问题排查，让AI成为你的编程助手。</p>
+              <div class="flex justify-between items-center text-sm text-dark/60">
+                <span><i class="fa fa-calendar mr-1"></i> 2024-05-15</span>
+                <a href="#" class="text-primary font-medium">阅读全文</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 最新内容卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/book1/600/400" alt="读书笔记" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">读书</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 line-clamp-2">《原子习惯》读后感：如何建立持久的好习惯</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">这本书教会我如何通过微小的改变，积累成巨大的成果，建立可持续的习惯体系。</p>
+              <div class="flex justify-between items-center text-sm text-dark/60">
+                <span><i class="fa fa-calendar mr-1"></i> 2024-05-10</span>
+                <a href="#" class="text-secondary font-medium">阅读全文</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 最新内容卡片3 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/reflection1/600/400" alt="体悟成长" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-dark text-white text-xs font-bold px-3 py-1 rounded-full">体悟成长</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 line-clamp-2">30天冥想体验：内心的平静与力量</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">坚持30天冥想后，我发现了内心的平静和专注力的提升，这是一段改变生活的旅程。</p>
+              <div class="flex justify-between items-center text-sm text-dark/60">
+                <span><i class="fa fa-calendar mr-1"></i> 2024-05-05</span>
+                <a href="#" class="text-dark font-medium">阅读全文</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <a href="index.html" class="text-white text-xl font-bold flex items-center">
+            <i class="fa fa-book mr-2"></i>
+            <span>我的个人博客</span>
+          </a>
+          <p class="text-white/60 mt-2">分享知识，记录成长</p>
+        </div>
+        
+        <div class="flex space-x-4 mb-6 md:mb-0">
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2024 我的个人博客. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

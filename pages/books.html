@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>读书 - 个人博客网站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5', // 主色调：深紫蓝色
+            secondary: '#10B981', // 辅助色：绿色
+            accent: '#F59E0B', // 强调色：橙色
+            dark: '#1F2937', // 深色
+            light: '#F3F4F6', // 浅色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="../index.html" class="text-primary text-xl font-bold flex items-center">
+        <i class="fa fa-book mr-2"></i>
+        <span>我的个人博客</span>
+      </a>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="me.html" class="nav-link">我的</a>
+        <a href="books.html" class="nav-link">读书</a>
+        <a href="ai.html" class="nav-link">AI成长</a>
+        <a href="reflection.html" class="nav-link">体悟成长</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="mobile-menu-button" class="md:hidden text-dark text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-2 flex flex-col">
+        <a href="me.html" class="py-3 nav-link">我的</a>
+        <a href="books.html" class="py-3 nav-link">读书</a>
+        <a href="ai.html" class="py-3 nav-link">AI成长</a>
+        <a href="reflection.html" class="py-3 nav-link">体悟成长</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="pt-20 pb-16">
+    <!-- 页面标题 -->
+    <section class="page-header bg-gradient-to-r from-secondary/10 to-primary/10 py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-secondary mb-4">读书</h1>
+        <p class="text-lg text-dark/80 max-w-2xl mx-auto">
+          阅读是心灵的旅行，这里记录了我读过的书和我的阅读心得，希望能与你分享阅读的乐趣和收获。
+        </p>
+      </div>
+    </section>
+
+    <!-- 筛选和搜索 -->
+    <section class="filter-section py-8 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <!-- 分类筛选 -->
+          <div class="flex flex-wrap gap-2">
+            <button class="filter-btn px-4 py-2 rounded-full bg-secondary text-white font-medium">全部</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-dark font-medium hover:bg-gray-300 transition-all-300">技术书籍</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-dark font-medium hover:bg-gray-300 transition-all-300">心理学</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-dark font-medium hover:bg-gray-300 transition-all-300">管理学</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-dark font-medium hover:bg-gray-300 transition-all-300">文学作品</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-dark font-medium hover:bg-gray-300 transition-all-300">个人成长</button>
+          </div>
+          
+          <!-- 搜索框 -->
+          <div class="relative w-full md:w-64">
+            <input type="text" placeholder="搜索书籍..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary">
+            <i class="fa fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 读书笔记列表 -->
+    <section class="books-list py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 articles-container">
+          <!-- 读书笔记卡片1 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="/assets/images/daodejing1.jpg" alt="《道德经帛书版》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">个人成长</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <span class="text-sm text-dark/60">5.0 (24条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《道德经》帛书版第一章读后感：道是什么，世界观是什么样的。</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">第一章讲道与世界的关系。它是存在的，参与了我们世界的生成，是世界生成的源头。一开始无名无形，后来发展到有名有形的推动万物的发展。我们要以两种状态去感知它，一种是放空自己的无欲的状态，一种是有欲的状态，这样我们才会了解道是怎么运行的，才能在这个世界中建立人世间的法则。。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-05-10</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 2,345 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-1" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 读书笔记卡片2 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://picsum.photos/seed/book2/600/400" alt="《JavaScript高级程序设计》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">技术书籍</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star-half-o"></i>
+                </div>
+                <span class="text-sm text-dark/60">4.5 (18条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《JavaScript高级程序设计》学习笔记</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">这本书是JavaScript领域的经典之作，从基础到高级，全面覆盖了JavaScript的核心概念和实用技巧。通过阅读，我对闭包、原型链、异步编程等概念有了更深入的理解。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-28</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 3,562 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-2" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 读书笔记卡片3 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://picsum.photos/seed/book3/600/400" alt="《被讨厌的勇气》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">心理学</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star-o"></i>
+                </div>
+                <span class="text-sm text-dark/60">4.0 (32条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《被讨厌的勇气》：自我启发的心理学指南</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">这本书以对话形式阐述了阿德勒心理学的核心思想，教会我们如何获得真正的自由和幸福。"课题分离"、"目的论"等概念让我重新审视了自己的生活方式和思维模式。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-04-15</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 4,123 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-3" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 读书笔记卡片4 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://picsum.photos/seed/book4/600/400" alt="《原则》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">管理学</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star-half-o"></i>
+                </div>
+                <span class="text-sm text-dark/60">4.5 (26条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《原则》：生活和工作的准则</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">雷·达里奥分享了他的生活和工作原则，这些原则帮助他创建了世界上最成功的对冲基金之一。这本书教会我如何面对现实、做出决策、建立有效的系统，以及如何从错误中学习。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-03-30</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 3,876 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-4" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 读书笔记卡片5 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://picsum.photos/seed/book5/600/400" alt="《解忧杂货店》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">文学作品</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <span class="text-sm text-dark/60">5.0 (42条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《解忧杂货店》：温暖人心的治愈故事</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">东野圭吾的这部作品充满了温暖和希望，讲述了一个能够连接过去和未来的解忧杂货店的故事。通过阅读，我感受到了人与人之间的羁绊和善意的力量，以及每个人都有能力改变自己的人生。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-03-15</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 5,231 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-5" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 读书笔记卡片6 -->
+          <article class="content-card rounded-xl overflow-hidden shadow card-hover">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://picsum.photos/seed/book6/600/400" alt="《设计模式》" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">技术书籍</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="text-yellow-500 flex mr-2">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star-o"></i>
+                </div>
+                <span class="text-sm text-dark/60">4.0 (22条评价)</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">《设计模式》：可复用面向对象软件的基础</h3>
+              <p class="text-dark/70 mb-4 line-clamp-3">这本书是设计模式领域的经典之作，介绍了23种设计模式，这些模式是解决软件设计中常见问题的最佳实践。通过学习这些模式，我能够设计出更加灵活、可维护和可扩展的软件系统。</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-dark/60"><i class="fa fa-calendar mr-1"></i> 2024-02-28</span>
+                <span class="text-dark/60"><i class="fa fa-bookmark mr-1"></i> 3,456 阅读</span>
+              </div>
+              <div class="mt-4">
+                <a href="article-detail.html?id=book-6" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all-300">
+                  阅读全文
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <a href="../index.html" class="text-white text-xl font-bold flex items-center">
+            <i class="fa fa-book mr-2"></i>
+            <span>我的个人博客</span>
+          </a>
+          <p class="text-white/60 mt-2">分享知识，记录成长</p>
+        </div>
+        
+        <div class="flex space-x-4 mb-6 md:mb-0">
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-white/80 hover:text-white transition-colors">
+            <i class="fa fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2024 我的个人博客. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module">
+    // 分类筛选功能
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // 移除所有按钮的选中状态
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-secondary', 'text-white');
+            btn.classList.add('bg-gray-200', 'text-dark');
+          });
+          
+          // 添加当前按钮的选中状态
+          button.classList.remove('bg-gray-200', 'text-dark');
+          button.classList.add('bg-secondary', 'text-white');
+          
+          // 这里可以添加实际的筛选逻辑
+          // 在实际应用中，会根据选中的分类筛选文章列表
+          console.log('筛选分类:', button.textContent);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
